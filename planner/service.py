@@ -20,7 +20,7 @@ def _cheapest_per_bucket(candidates, size):
 
 
 def _simplify(coordinates):
-    step = max(1, len(coordinates) // MAX_MAP_POINTS)
+    step = max(1, math.ceil(len(coordinates) / MAX_MAP_POINTS))
     points = coordinates[::step]
     if points[-1] != coordinates[-1]:
         points = [*points, coordinates[-1]]

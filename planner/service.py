@@ -6,7 +6,7 @@ from .data import stations
 from .errors import PlanError
 from .optimizer import drop_minor_stops
 from .routing import get_route
-
+import math
 MAX_MAP_POINTS = 1500
 
 

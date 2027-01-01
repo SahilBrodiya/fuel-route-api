@@ -1,0 +1,4 @@
+# Only needed to rebuild data/*.json
+-r requirements.txt
+geonamescache==3.0.2
+zipcodes==3.0.1

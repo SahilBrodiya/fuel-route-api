@@ -1,0 +1,29 @@
+{
+ "info": {
+  "name": "Fuel route API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "Short trip",
+   "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/api/route?start=Dallas%2C+TX&finish=Houston%2C+TX"
+   }
+  },
+  {
+   "name": "Long trip",
+   "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/api/route?start=New+York%2C+NY&finish=Los+Angeles%2C+CA"
+   }
+  },
+  {
+   "name": "Bad input",
+   "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/api/route?start=Nowhere%2C+TX&finish=Dallas%2C+TX"
+   }
+  }
+ ]
+}

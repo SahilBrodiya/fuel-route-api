@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fuel route</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <style>
+    html, body, #map { height: 100%; margin: 0; }
+    #summary { position: absolute; z-index: 1000; top: 10px; right: 10px; padding: 10px;
+               background: #fff; color: #111; border-radius: 6px; font: 14px sans-serif; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div id="summary"></div>
+  {{ plan|json_script:"plan" }}
+  <script>
+    const plan = JSON.parse(document.getElementById("plan").textContent);
+    const map = L.map("map");
+    // OpenStreetMap tiles require attribution and a referrer.
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap contributors",
+      referrerPolicy: "strict-origin-when-cross-origin"
+    }).addTo(map);
+    const line = L.geoJSON(plan.route).addTo(map);
+    map.fitBounds(line.getBounds());
+    // textContent keeps station names from being read as HTML.
+    const text = value => { const el = document.createElement("div"); el.textContent = value; return el; };
+    L.circleMarker([plan.start.lat, plan.start.lon], {color: "green"}).bindTooltip("Start").addTo(map);
+    L.circleMarker([plan.finish.lat, plan.finish.lon], {color: "red"}).bindTooltip("Finish").addTo(map);
+    plan.fuel_stops.forEach((s, i) => L.marker([s.lat, s.lon]).addTo(map).bindPopup(
+      text(`${i + 1}. ${s.name}, ${s.city} ${s.state}: ${s.gallons} gal at $${s.price_per_gallon} = $${s.cost}`)));
+    document.getElementById("summary").textContent =
+      `${plan.distance_miles} miles | $${plan.total_fuel_cost_usd} fuel | ${plan.fuel_stops.length} purchases`;
+  </script>
+</body>
+</html>
